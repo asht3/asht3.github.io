@@ -62,6 +62,7 @@ export const profileApp = {
                         <h4>TOOLS</h4>
                         <div class="skill-list">
                             <span class="skill-tag">AWS</span>
+                            <span class="skill-tag">Qt</span>
                             <span class="skill-tag">Git</span>
                             <span class="skill-tag">GitHub</span>
                             <span class="skill-tag">Vim</span>
@@ -99,10 +100,12 @@ export const profileApp = {
                         </div>
                         <div class="exp-company">Qwasar Silicon Valley College of Engineering</div>
                         <div class="exp-description">
-                            Developed assessments in TypeScript for Qwasar College of Engineering’s platform, used to screen prospective applicants
-                            across 16+ campuses globally. Collaborated with program managers to gather requirements and deliver solutions aligned with screening needs.
-                            Reviewed 20+ student projects, assessing code quality and functionality to improve learning outcomes.
-                            Delivered constructive feedback, assisting students in refining their debugging skills and adopting industry-standard coding practices.
+                            <ul>
+                                <li>Developed assessments in TypeScript for Qwasar College of Engineering’s platform, used to screen prospective applicants across 16+ campuses globally.</li>
+                                <li>Collaborated with program managers to gather requirements and deliver solutions aligned with screening needs.</li>
+                                <li>Reviewed 20+ student projects, assessing code quality and functionality to improve learning outcomes.</li>
+                                <li>Delivered constructive feedback, assisting students in refining their debugging skills and adopting industry-standard coding practices.</li>
+                            </ul>
                         </div>
                     </div>
                     <div class="experience-item">
@@ -112,8 +115,11 @@ export const profileApp = {
                         </div>
                         <div class="exp-company">Southern California Apprenticeship Network</div>
                         <div class="exp-description">
-                            Collaborated with clients to gather website requirements and feedback for an optimal user experience.
-                            Built a customized website using WordPress and CSS. Optimized it for SEO, caching, and easy maintenance.
+                            <ul>
+                                <li>Collaborated with clients to gather website requirements and feedback for an optimal user experience.</li>
+                                <li>Built a customized website using WordPress and CSS.</li>
+                                <li>Optimized the website for SEO, caching, and easy maintenance.</li>
+                            </ul>
                         </div>
                     </div>
                 </div>
