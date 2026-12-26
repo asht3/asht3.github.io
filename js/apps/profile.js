@@ -30,10 +30,6 @@ export const profileApp = {
                         <span class="label">ID:</span>
                         <span class="value" data-field="id">DEV-${Math.random().toString(36).substr(2, 8).toUpperCase()}</span>
                     </div>
-                    <div class="info-row">
-                        <span class="label">CLEARANCE:</span>
-                        <span class="value clearance-level">ENTRY LEVEL</span>
-                    </div>
                 </div>
             </div>
 
@@ -65,6 +61,8 @@ export const profileApp = {
                     <div class="skill-category">
                         <h4>TOOLS</h4>
                         <div class="skill-list">
+                            <span class="skill-tag">AWS</span>
+                            <span class="skill-tag">Qt</span>
                             <span class="skill-tag">Git</span>
                             <span class="skill-tag">GitHub</span>
                             <span class="skill-tag">Vim</span>
@@ -97,35 +95,31 @@ export const profileApp = {
                 <div class="experience-list">
                     <div class="experience-item">
                         <div class="exp-header">
-                            <span class="exp-title">Software Development Consultant</span>
-                            <span class="exp-date">Feb 2026-Present</span>
-                        </div>
-                        <div class="exp-company">Qwasar Silicon Valley College of Engineering</div>
-                        <div class="exp-description">
-                            Developed assessments in TypeScript for Qwasar College of Engineering’s platform, used to screen prospective applicants 
-                            across 16+ campuses globally. Collaborated with program managers to gather requirements and deliver solutions aligned with screening needs.
-                        </div>
-                    </div>
-                    <div class="experience-item">
-                        <div class="exp-header">
                             <span class="exp-title">Teaching Assistant</span>
-                            <span class="exp-date">2024-Present</span>
+                            <span class="exp-date">2024-2026</span>
                         </div>
                         <div class="exp-company">Qwasar Silicon Valley College of Engineering</div>
                         <div class="exp-description">
-                            Reviewed 20+ student projects, assessing code quality and functionality to improve learning outcomes.
-                            Delivered constructive feedback, assisting students in refining their debugging skills and adopting industry-standard coding practices.
+                            <ul>
+                                <li>Developed assessments in TypeScript for Qwasar College of Engineering’s platform, used to screen prospective applicants across 16+ campuses globally.</li>
+                                <li>Collaborated with program managers to gather requirements and deliver solutions aligned with screening needs.</li>
+                                <li>Reviewed 20+ student projects, assessing code quality and functionality to improve learning outcomes.</li>
+                                <li>Delivered constructive feedback, assisting students in refining their debugging skills and adopting industry-standard coding practices.</li>
+                            </ul>
                         </div>
                     </div>
                     <div class="experience-item">
                         <div class="exp-header">
                             <span class="exp-title">Freelance Web Developer</span>
-                            <span class="exp-date">2024-Present</span>
+                            <span class="exp-date">2024-2026</span>
                         </div>
                         <div class="exp-company">Southern California Apprenticeship Network</div>
                         <div class="exp-description">
-                            Collaborated with clients to gather website requirements and feedback for an optimal user experience.
-                            Built a customized website using WordPress and CSS. Optimized it for SEO, caching, and easy maintenance.
+                            <ul>
+                                <li>Collaborated with clients to gather website requirements and feedback for an optimal user experience.</li>
+                                <li>Built a customized website using WordPress and CSS.</li>
+                                <li>Optimized the website for SEO, caching, and easy maintenance.</li>
+                            </ul>
                         </div>
                     </div>
                 </div>
@@ -137,7 +131,7 @@ export const profileApp = {
                 <div class="education-item">
                         <div class="edu-header">
                             <span class="edu-degree">Software Engineering</span>
-                            <span class="edu-date">2024-Present</span>
+                            <span class="edu-date">2024-2026</span>
                         </div>
                         <div class="edu-school">Qwasar Silicon Valley College of Engineering</div>
                         <!--<div class="edu-focus">Specialization: Software Engineering</div>-->

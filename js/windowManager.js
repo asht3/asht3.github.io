@@ -15,6 +15,7 @@ export class WindowManager {
         
         const windowId = `window-${Date.now()}`;
         windowElement.id = windowId;
+        windowElement.classList.toggle('is-maximized', this.isMobile);
         
         // On mobile, use fullscreen positioning
         if (this.isMobile) {
@@ -438,6 +439,7 @@ export class WindowManager {
         element.style.height = 'calc(100vh - 44px)';
         element.style.left = '2px';
         element.style.top = '2px';
+        element.classList.add('is-maximized');
         
         // Update state and button
         windowState.isMaximized = true;
@@ -458,6 +460,7 @@ export class WindowManager {
         element.style.height = windowState.originalStyle.height || '400px';
         element.style.left = windowState.originalStyle.left || '100px';
         element.style.top = windowState.originalStyle.top || '100px';
+        element.classList.remove('is-maximized');
         
         // Update state and button
         windowState.isMaximized = false;

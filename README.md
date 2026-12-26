@@ -20,8 +20,6 @@ A fully interactive, desktop-themed portfolio website built with vanilla JavaScr
 **Responsive Design:** Adapts layout and functionality across standard desktop screen sizes.
 
 ## Integrated Applications
-**Functional Music Player:** Custom-built audio player with synthwave/cyberpunk soundtracks.
-
 **CHIP-8 Emulator (via WebAssembly):**
 - A fully functional CHIP-8 emulator written in C++, compiled to WebAssembly using Emscripten.
 - Real-time in-browser execution with keyboard input mapping (SDL-based key handling).

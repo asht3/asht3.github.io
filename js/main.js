@@ -1,11 +1,9 @@
 import { WindowManager } from './windowManager.js';
-import { MusicPlayer } from './musicPlayer.js';
 import { BinaryRain } from './binaryRain.js';
 import { Chip8Manager } from './chip8Manager.js';
 import { profileApp } from './apps/profile.js';
 import { projectsApp } from './apps/projects.js';
 import { skillsApp } from './apps/skills.js';
-import { musicApp } from './apps/music.js';
 import { githubApp } from './apps/github.js';
 import { chip8App } from './apps/chip8.js';
 import { assetsApp } from './apps/assets.js';
@@ -15,7 +13,6 @@ import { MastermindManager } from './mastermindManager.js';
 class CyberpunkDesktop {
     constructor() {
         this.windowManager = new WindowManager();
-        this.musicPlayer = new MusicPlayer();
         this.binaryRain = new BinaryRain();
         this.backgroundEnabled = true;
         this.chip8Manager = null;
@@ -32,9 +29,6 @@ class CyberpunkDesktop {
         // Make desktop globally accessible for project links
         window.desktop = this;
         
-        // Make music player globally available for app buttons
-        window.musicPlayer = this.musicPlayer;
-
         // Initialize desktop icons with appropriate click event
         this.initDesktopIcons();
         
@@ -61,10 +55,9 @@ class CyberpunkDesktop {
 
     initDesktopIcons() {
         const icons = document.querySelectorAll('.icon');
-        const clickEvent = this.isMobile ? 'click' : 'dblclick';
         
         icons.forEach(icon => {
-            icon.addEventListener(clickEvent, (e) => {
+            icon.addEventListener('click', (e) => {
                 // Prevent double-tap zoom on mobile
                 if (this.isMobile) {
                     e.preventDefault();
@@ -129,25 +122,6 @@ class CyberpunkDesktop {
 
     handleMobileClick(e) {
         const target = e.target;
-        
-        // Handle music player buttons
-        if (target.closest('.music-controls')) {
-            const button = target.closest('button');
-            if (button) {
-                e.preventDefault();
-                e.stopPropagation();
-                
-                const text = button.textContent;
-                if (text.includes('SYNTHWAVE')) {
-                    window.musicPlayer.playSynth();
-                } else if (text.includes('CYBERPUNK')) {
-                    window.musicPlayer.playCyber();
-                } else if (text.includes('STOP')) {
-                    window.musicPlayer.stop();
-                }
-                return false;
-            }
-        }
         
         // Handle project links
         if (target.closest('.project-links')) {
@@ -275,21 +249,6 @@ class CyberpunkDesktop {
     fixMobileButtonEvents() {
         // Use event delegation for better mobile performance
         document.addEventListener('click', (e) => {
-            // Handle music player buttons
-            if (e.target.matches('.music-controls button, .music-controls button *')) {
-                const button = e.target.closest('button');
-                if (button) {
-                    const text = button.textContent;
-                    if (text.includes('SYNTHWAVE')) {
-                        window.musicPlayer.playSynth();
-                    } else if (text.includes('CYBERPUNK')) {
-                        window.musicPlayer.playCyber();
-                    } else if (text.includes('STOP')) {
-                        window.musicPlayer.stop();
-                    }
-                }
-            }
-            
             // Handle project links
             if (e.target.matches('.project-link, .project-link *')) {
                 const link = e.target.closest('.project-link');
@@ -336,7 +295,6 @@ class CyberpunkDesktop {
             profile: profileApp,
             projects: projectsApp,
             skills: skillsApp,
-            music: musicApp,
             github: githubApp,
             chip8: chip8App,
             assets: assetsApp,
@@ -462,11 +420,7 @@ class CyberpunkDesktop {
         const bgToggle = document.getElementById('bgToggle');
         const binaryRain = document.getElementById('binaryRain');
         
-        // Create static wallpaper element
-        this.staticWallpaper = document.createElement('div');
-        this.staticWallpaper.className = 'static-wallpaper';
-        this.staticWallpaper.style.display = 'none';
-        document.body.appendChild(this.staticWallpaper);
+        this.staticWallpaper = document.getElementById('staticBinaryRain');
         
         // Load saved preference from localStorage
         const savedBgState = localStorage.getItem('cyberpunkBgEnabled');
@@ -492,18 +446,17 @@ class CyberpunkDesktop {
         
         if (this.backgroundEnabled) {
             // Enable binary rain
-            binaryRain.classList.remove('disabled');
-            this.staticWallpaper.style.display = 'none';
-            bgToggle.classList.remove('disabled');
-            
-            // Restart binary rain animation if it was stopped
             if (this.binaryRain && !this.binaryRain.animationId) {
                 this.binaryRain.animate();
             }
+            binaryRain.classList.remove('disabled');
+            this.staticWallpaper.classList.remove('active');
+            bgToggle.classList.remove('disabled');
         } else {
             // Disable binary rain
+            this.binaryRain.drawStatic();
+            this.staticWallpaper.classList.add('active');
             binaryRain.classList.add('disabled');
-            this.staticWallpaper.style.display = 'block';
             bgToggle.classList.add('disabled');
             
             // Stop binary rain animation to save resources

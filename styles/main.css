@@ -20,6 +20,7 @@
 body {
     font-family: 'Rajdhani', sans-serif;
     color: var(--neon-blue);
+    background: #000;
     overflow: hidden;
     height: 100vh;
     margin: 0;
@@ -34,7 +35,19 @@ body {
     width: 100%;
     height: 100%;
     z-index: -1;
-    background: linear-gradient(180deg, #0a0a1a 0%, #050510 100%);
+    opacity: 1;
+    transition: opacity 1s ease-in-out;
+}
+
+#staticBinaryRain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
 }
 
 #desktop {
@@ -98,22 +111,22 @@ body {
 }
 
 .static-wallpaper {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-    background: 
-        linear-gradient(135deg, #0a0a1a 0%, #050510 100%),
-        radial-gradient(circle at 20% 80%, rgba(255, 0, 255, 0.15) 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, rgba(0, 243, 255, 0.15) 0%, transparent 50%),
-        radial-gradient(circle at 40% 40%, rgba(185, 103, 255, 0.1) 0%, transparent 50%);
-    background-blend-mode: screen;
+    pointer-events: none;
 }
 
 #binaryRain.disabled {
-    display: none;
+    opacity: 0;
+}
+
+#staticBinaryRain.active {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #binaryRain,
+    #staticBinaryRain {
+        transition: none;
+    }
 }
 
 /* Desktop Icons */
@@ -134,7 +147,7 @@ body {
     font-family: 'Orbitron', sans-serif;
     font-size: 0.8rem;
     text-align: center;
-    text-shadow: var(--glow-blue);
+    text-shadow: none;
     word-break: break-word;
     max-width: 80px;
 }
@@ -152,14 +165,11 @@ body {
 
 .icon:hover {
     background: rgba(0, 243, 255, 0.1);
-    box-shadow: var(--glow-blue);
 }
 
 .icon-img {
     font-size: 2rem;
     margin-bottom: 5px;
-    filter: drop-shadow(0 0 5px var(--neon-blue));
-
     margin-bottom: 8px;
     display: flex;
     justify-content: center;
@@ -169,24 +179,15 @@ body {
 /* Enhanced Cyberpunk Icon Styles */
 .cyber-icon {
     transition: all 0.3s ease;
-    filter: drop-shadow(0 0 2px var(--bright-blue));
+    filter: none;
+}
+
+.cyber-icon [filter] {
+    filter: none;
 }
 
 .icon:hover .cyber-icon {
     transform: scale(1.15);
-    filter: 
-        drop-shadow(0 0 8px var(--neon-blue))
-        drop-shadow(0 0 15px var(--neon-pink));
-}
-
-/* Pulse animation for icons */
-@keyframes iconPulse {
-    0%, 100% { filter: drop-shadow(0 0 5px var(--neon-blue)); }
-    50% { filter: drop-shadow(0 0 10px var(--neon-pink)) drop-shadow(0 0 15px var(--bright-blue)); }
-}
-
-.icon:hover .cyber-icon {
-    animation: iconPulse 2s infinite;
 }
 
 /* Profile App Styles */
@@ -311,15 +312,6 @@ body {
     text-shadow: var(--glow-pink);
 }
 
-.clearance-level {
-    background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink));
-    color: var(--dark-bg);
-    padding: 2px 8px;
-    border-radius: 3px;
-    font-weight: 700;
-    font-family: 'Orbitron', sans-serif;
-}
-
 .profile-section {
     padding: 15px 20px;
     border-bottom: 1px solid rgba(0, 243, 255, 0.1);
@@ -424,6 +416,19 @@ body {
     color: #b0b0b0;
     font-size: 0.9rem;
     line-height: 1.4;
+}
+
+.exp-description ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.exp-description li {
+    margin-bottom: 4px;
+}
+
+.exp-description li:last-child {
+    margin-bottom: 0;
 }
 
 .profile-footer {
@@ -704,7 +709,7 @@ body {
 }
 
 .typing-animation a, .info-row a {
-    text-decoration: none;
+    text-decoration: underline;
     color: var(--neon-pink);
 }
 
@@ -864,6 +869,22 @@ body {
     margin-top: 15px;
 }
 
+.window.is-maximized .skills-app-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+@media (max-width: 1024px) {
+    .window.is-maximized .skills-app-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .window.is-maximized .skills-app-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 .skill-item {
     background: rgba(0, 243, 255, 0.1);
     padding: 10px;
@@ -876,165 +897,6 @@ body {
 .skill-item:hover {
     border-color: var(--neon-blue);
     box-shadow: var(--glow-blue);
-}
-
-/* Music Visualizer Styles */
-.visualizer-container {
-    margin: 20px 0;
-    padding: 15px;
-    background: rgba(0, 243, 255, 0.05);
-    border: 1px solid var(--neon-blue);
-    border-radius: 8px;
-    box-shadow: var(--glow-blue);
-}
-
-.visualizer-title {
-    font-family: 'Orbitron', sans-serif;
-    color: var(--neon-blue);
-    text-shadow: var(--glow-blue);
-    text-align: center;
-    margin-bottom: 15px;
-    font-size: 0.9rem;
-}
-
-.visualizer-bars {
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    gap: 3px;
-    height: 120px;
-    margin: 15px 0;
-    padding: 10px;
-    background: rgba(0, 0, 0, 0.3);
-    border-radius: 5px;
-    border: 1px solid rgba(0, 243, 255, 0.3);
-}
-
-.visualizer-bar {
-    width: 8px;
-    min-height: 5px;
-    background: var(--neon-blue);
-    border-radius: 2px;
-    transition: height 0.1s ease, opacity 0.2s ease;
-    box-shadow: var(--glow-blue);
-    opacity: 0.3;
-}
-
-.visualizer-status {
-    font-family: 'Orbitron', sans-serif;
-    color: var(--neon-blue);
-    text-align: center;
-    font-size: 0.8rem;
-    padding: 5px;
-    border: 1px solid var(--neon-blue);
-    border-radius: 3px;
-    background: rgba(0, 243, 255, 0.1);
-}
-
-/* Music Container Layout */
-.music-container {
-    padding: 20px;
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    background: linear-gradient(135deg, rgba(10, 10, 20, 0.9), rgba(5, 5, 10, 0.95));
-}
-
-.music-header {
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-.music-header h2 {
-    font-family: 'Orbitron', sans-serif;
-    color: var(--neon-blue);
-    text-shadow: var(--glow-blue);
-    margin-bottom: 10px;
-    font-size: 1.3rem;
-}
-
-.music-header p {
-    color: #e0e0e0;
-    font-family: 'Rajdhani', sans-serif;
-}
-
-.music-controls {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
-}
-
-.music-controls button {
-    background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
-    color: var(--dark-bg);
-    border: none;
-    padding: 10px 20px;
-    border-radius: 4px;
-    font-family: 'Orbitron', sans-serif;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-    min-width: 120px;
-}
-
-.music-controls button:hover {
-    box-shadow: var(--glow-blue);
-    transform: translateY(-2px);
-}
-
-.music-info {
-    margin-top: auto;
-    padding: 15px;
-    background: rgba(0, 243, 255, 0.05);
-    border: 1px solid var(--neon-blue);
-    border-radius: 5px;
-}
-
-.music-info p {
-    margin: 5px 0;
-    font-family: 'Rajdhani', sans-serif;
-    color: #e0e0e0;
-}
-
-/* Animation for visualizer bars when active */
-@keyframes barPulse {
-    0%, 100% { 
-        opacity: 0.3;
-        box-shadow: 0 0 5px var(--neon-blue);
-    }
-    50% { 
-        opacity: 1;
-        box-shadow: 0 0 15px var(--neon-pink), 0 0 25px var(--neon-blue);
-    }
-}
-
-.visualizer-bar.active {
-    animation: barPulse 0.5s ease-in-out infinite;
-}
-
-/* Responsive visualizer */
-@media (max-width: 600px) {
-    .visualizer-bars {
-        gap: 2px;
-        height: 80px;
-    }
-    
-    .visualizer-bar {
-        width: 6px;
-    }
-    
-    .music-controls {
-        flex-direction: column;
-        align-items: center;
-    }
-    
-    .music-controls button {
-        width: 100%;
-        max-width: 200px;
-    }
 }
 
 /* CHIP-8 Emulator Styles */
@@ -2113,32 +1975,6 @@ body {
         margin: 10px 0;
     }
 
-    /* Music app mobile adjustments */
-    .music-controls {
-        flex-direction: column;
-        gap: 12px;
-        margin: 15px 0;
-    }
-
-    .music-controls button {
-        width: 100%;
-        padding: 14px;
-        font-size: 1rem;
-        min-height: 50px;
-    }
-
-    .music-header h2 {
-        font-size: 1rem;
-    }
-
-    .visualizer-bars {
-        height: 80px;
-        gap: 4px;
-    }
-
-    .visualizer-bar {
-        width: 8px;
-    }
 
     /* Ensure all interactive elements are clickable */
     .window-content * {
