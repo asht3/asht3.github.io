@@ -55,10 +55,9 @@ class CyberpunkDesktop {
 
     initDesktopIcons() {
         const icons = document.querySelectorAll('.icon');
-        const clickEvent = this.isMobile ? 'click' : 'dblclick';
         
         icons.forEach(icon => {
-            icon.addEventListener(clickEvent, (e) => {
+            icon.addEventListener('click', (e) => {
                 // Prevent double-tap zoom on mobile
                 if (this.isMobile) {
                     e.preventDefault();

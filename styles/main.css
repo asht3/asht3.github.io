@@ -147,7 +147,7 @@ body {
     font-family: 'Orbitron', sans-serif;
     font-size: 0.8rem;
     text-align: center;
-    text-shadow: var(--glow-blue);
+    text-shadow: none;
     word-break: break-word;
     max-width: 80px;
 }
@@ -165,14 +165,11 @@ body {
 
 .icon:hover {
     background: rgba(0, 243, 255, 0.1);
-    box-shadow: var(--glow-blue);
 }
 
 .icon-img {
     font-size: 2rem;
     margin-bottom: 5px;
-    filter: drop-shadow(0 0 5px var(--neon-blue));
-
     margin-bottom: 8px;
     display: flex;
     justify-content: center;
@@ -182,24 +179,15 @@ body {
 /* Enhanced Cyberpunk Icon Styles */
 .cyber-icon {
     transition: all 0.3s ease;
-    filter: drop-shadow(0 0 2px var(--bright-blue));
+    filter: none;
+}
+
+.cyber-icon [filter] {
+    filter: none;
 }
 
 .icon:hover .cyber-icon {
     transform: scale(1.15);
-    filter: 
-        drop-shadow(0 0 8px var(--neon-blue))
-        drop-shadow(0 0 15px var(--neon-pink));
-}
-
-/* Pulse animation for icons */
-@keyframes iconPulse {
-    0%, 100% { filter: drop-shadow(0 0 5px var(--neon-blue)); }
-    50% { filter: drop-shadow(0 0 10px var(--neon-pink)) drop-shadow(0 0 15px var(--bright-blue)); }
-}
-
-.icon:hover .cyber-icon {
-    animation: iconPulse 2s infinite;
 }
 
 /* Profile App Styles */
@@ -708,7 +696,7 @@ body {
 }
 
 .typing-animation a, .info-row a {
-    text-decoration: none;
+    text-decoration: underline;
     color: var(--neon-pink);
 }
 

@@ -61,6 +61,7 @@ export const profileApp = {
                     <div class="skill-category">
                         <h4>TOOLS</h4>
                         <div class="skill-list">
+                            <span class="skill-tag">AWS</span>
                             <span class="skill-tag">Git</span>
                             <span class="skill-tag">GitHub</span>
                             <span class="skill-tag">Vim</span>
@@ -93,22 +94,13 @@ export const profileApp = {
                 <div class="experience-list">
                     <div class="experience-item">
                         <div class="exp-header">
-                            <span class="exp-title">Software Development Consultant</span>
-                            <span class="exp-date">Feb 2026-Present</span>
-                        </div>
-                        <div class="exp-company">Qwasar Silicon Valley College of Engineering</div>
-                        <div class="exp-description">
-                            Developed assessments in TypeScript for Qwasar College of Engineering’s platform, used to screen prospective applicants 
-                            across 16+ campuses globally. Collaborated with program managers to gather requirements and deliver solutions aligned with screening needs.
-                        </div>
-                    </div>
-                    <div class="experience-item">
-                        <div class="exp-header">
                             <span class="exp-title">Teaching Assistant</span>
-                            <span class="exp-date">2024-Present</span>
+                            <span class="exp-date">2024-2026</span>
                         </div>
                         <div class="exp-company">Qwasar Silicon Valley College of Engineering</div>
                         <div class="exp-description">
+                            Developed assessments in TypeScript for Qwasar College of Engineering’s platform, used to screen prospective applicants
+                            across 16+ campuses globally. Collaborated with program managers to gather requirements and deliver solutions aligned with screening needs.
                             Reviewed 20+ student projects, assessing code quality and functionality to improve learning outcomes.
                             Delivered constructive feedback, assisting students in refining their debugging skills and adopting industry-standard coding practices.
                         </div>
@@ -116,7 +108,7 @@ export const profileApp = {
                     <div class="experience-item">
                         <div class="exp-header">
                             <span class="exp-title">Freelance Web Developer</span>
-                            <span class="exp-date">2024-Present</span>
+                            <span class="exp-date">2024-2026</span>
                         </div>
                         <div class="exp-company">Southern California Apprenticeship Network</div>
                         <div class="exp-description">
@@ -133,7 +125,7 @@ export const profileApp = {
                 <div class="education-item">
                         <div class="edu-header">
                             <span class="edu-degree">Software Engineering</span>
-                            <span class="edu-date">2024-Present</span>
+                            <span class="edu-date">2024-2026</span>
                         </div>
                         <div class="edu-school">Qwasar Silicon Valley College of Engineering</div>
                         <!--<div class="edu-focus">Specialization: Software Engineering</div>-->
