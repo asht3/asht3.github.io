@@ -20,6 +20,7 @@
 body {
     font-family: 'Rajdhani', sans-serif;
     color: var(--neon-blue);
+    background: #000;
     overflow: hidden;
     height: 100vh;
     margin: 0;
@@ -34,7 +35,19 @@ body {
     width: 100%;
     height: 100%;
     z-index: -1;
-    background: linear-gradient(180deg, #0a0a1a 0%, #050510 100%);
+    opacity: 1;
+    transition: opacity 1s ease-in-out;
+}
+
+#staticBinaryRain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
 }
 
 #desktop {
@@ -98,22 +111,22 @@ body {
 }
 
 .static-wallpaper {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-    background: 
-        linear-gradient(135deg, #0a0a1a 0%, #050510 100%),
-        radial-gradient(circle at 20% 80%, rgba(255, 0, 255, 0.15) 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, rgba(0, 243, 255, 0.15) 0%, transparent 50%),
-        radial-gradient(circle at 40% 40%, rgba(185, 103, 255, 0.1) 0%, transparent 50%);
-    background-blend-mode: screen;
+    pointer-events: none;
 }
 
 #binaryRain.disabled {
-    display: none;
+    opacity: 0;
+}
+
+#staticBinaryRain.active {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #binaryRain,
+    #staticBinaryRain {
+        transition: none;
+    }
 }
 
 /* Desktop Icons */
@@ -309,15 +322,6 @@ body {
 .cyber-text {
     color: var(--neon-pink);
     text-shadow: var(--glow-pink);
-}
-
-.clearance-level {
-    background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink));
-    color: var(--dark-bg);
-    padding: 2px 8px;
-    border-radius: 3px;
-    font-weight: 700;
-    font-family: 'Orbitron', sans-serif;
 }
 
 .profile-section {

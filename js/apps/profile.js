@@ -30,10 +30,6 @@ export const profileApp = {
                         <span class="label">ID:</span>
                         <span class="value" data-field="id">DEV-${Math.random().toString(36).substr(2, 8).toUpperCase()}</span>
                     </div>
-                    <div class="info-row">
-                        <span class="label">CLEARANCE:</span>
-                        <span class="value clearance-level">ENTRY LEVEL</span>
-                    </div>
                 </div>
             </div>
 

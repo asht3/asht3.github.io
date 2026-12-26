@@ -421,11 +421,7 @@ class CyberpunkDesktop {
         const bgToggle = document.getElementById('bgToggle');
         const binaryRain = document.getElementById('binaryRain');
         
-        // Create static wallpaper element
-        this.staticWallpaper = document.createElement('div');
-        this.staticWallpaper.className = 'static-wallpaper';
-        this.staticWallpaper.style.display = 'none';
-        document.body.appendChild(this.staticWallpaper);
+        this.staticWallpaper = document.getElementById('staticBinaryRain');
         
         // Load saved preference from localStorage
         const savedBgState = localStorage.getItem('cyberpunkBgEnabled');
@@ -451,18 +447,17 @@ class CyberpunkDesktop {
         
         if (this.backgroundEnabled) {
             // Enable binary rain
-            binaryRain.classList.remove('disabled');
-            this.staticWallpaper.style.display = 'none';
-            bgToggle.classList.remove('disabled');
-            
-            // Restart binary rain animation if it was stopped
             if (this.binaryRain && !this.binaryRain.animationId) {
                 this.binaryRain.animate();
             }
+            binaryRain.classList.remove('disabled');
+            this.staticWallpaper.classList.remove('active');
+            bgToggle.classList.remove('disabled');
         } else {
             // Disable binary rain
+            this.binaryRain.drawStatic();
+            this.staticWallpaper.classList.add('active');
             binaryRain.classList.add('disabled');
-            this.staticWallpaper.style.display = 'block';
             bgToggle.classList.add('disabled');
             
             // Stop binary rain animation to save resources
