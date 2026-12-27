@@ -14,7 +14,7 @@ class CyberpunkDesktop {
     constructor() {
         this.windowManager = new WindowManager();
         this.binaryRain = new BinaryRain();
-        this.backgroundEnabled = true;
+        this.backgroundEnabled = false;
         this.chip8Manager = null;
         this.isMobile = this.detectMobile();
         this.init();
@@ -418,22 +418,14 @@ class CyberpunkDesktop {
 
     initBackgroundToggle() {
         const bgToggle = document.getElementById('bgToggle');
-        const binaryRain = document.getElementById('binaryRain');
         
         this.staticWallpaper = document.getElementById('staticBinaryRain');
         
-        // Load saved preference from localStorage
-        const savedBgState = localStorage.getItem('cyberpunkBgEnabled');
-        if (savedBgState !== null) {
-            this.backgroundEnabled = savedBgState === 'true';
-            this.updateBackgroundState();
-        }
+        this.updateBackgroundState();
         
         bgToggle.addEventListener('click', () => {
             this.backgroundEnabled = !this.backgroundEnabled;
             this.updateBackgroundState();
-            // Save preference
-            localStorage.setItem('cyberpunkBgEnabled', this.backgroundEnabled.toString());
         });
         
         // Update tooltip based on current state

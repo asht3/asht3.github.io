@@ -1,19 +1,19 @@
 # Interactive Portfolio
-A fully interactive, desktop-themed portfolio website built with vanilla JavaScript, HTML, and CSS. This project simulates a functional operating system environment with dynamic window management, persistent user settings, and integrated native program demos compiled to WebAssembly.
+A fully interactive, desktop-themed portfolio website built with vanilla JavaScript, HTML, and CSS. This project simulates a functional operating system environment with dynamic window management and integrated native program demos compiled to WebAssembly.
 
-![portfolio](assets/project-imgs/portfolio2.png "Portfolio with chip8 window open")
+![portfolio](assets/project-imgs/portfolio-updated.png "Updated portfolio desktop")
 
 ## Features
 #### Desktop Environment
 - **Fully Interactive Window Manager:** Resizable, draggable windows with z-index layering and full UI controls (minimize, maximize, close).
-- **Persistent State:** User preferences (background mode) are saved across sessions.
+- **Background Toggle:** Switch between still and animated binary rain.
 - **Taskbar App Management:** Interactive taskbar with running app indicators and quick window restoration/minimization. The windows will maintain their position and size when minimized and restored, providing a proper desktop-like experience.
 - **Pre-opened Profile Window:** Automatically launches on initial load to guide user interaction.
 
 ## Immersive UI/UX
 **Dynamic Background Modes:**
-- *Binary Rain:* Animated falling code with glow effects for a cyberpunk aesthetic.
-- *Performance Mode:* Static gradient background (toggleable via system tray) for reduced resource usage.
+- *Still Binary Rain:* Muted blue-purple binary columns on a black background as the default.
+- *Animated Binary Rain:* Falling code, toggleable via the system tray.
 
 **Glitch & Visual Effects:** CSS-driven glitch animations and transitions for thematic immersion.
 
