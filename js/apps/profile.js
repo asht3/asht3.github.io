@@ -1,5 +1,5 @@
 export const profileApp = {
-    name: 'Profile.dat',
+    name: 'Profile',
     content: `
         <div class="profile-container">
             <div class="typing-animation">
@@ -55,7 +55,6 @@ export const profileApp = {
                             <span class="skill-tag">C</span>
                             <span class="skill-tag">ARM Assembly/nasm 64</span>
                             <span class="skill-tag">Ruby</span>
-                            <span class="skill-tag">Makefile</span>
                         </div>
                     </div>
                     <div class="skill-category">
@@ -63,10 +62,9 @@ export const profileApp = {
                         <div class="skill-list">
                             <span class="skill-tag">AWS</span>
                             <span class="skill-tag">Qt</span>
+                            <span class="skill-tag">Conan</span>
                             <span class="skill-tag">Git</span>
-                            <span class="skill-tag">GitHub</span>
                             <span class="skill-tag">Vim</span>
-                            <span class="skill-tag">Shell</span>
                             <span class="skill-tag">WebAssembly</span>
                             <span class="skill-tag">Emscripten</span>
                         </div>

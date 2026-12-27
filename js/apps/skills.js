@@ -19,10 +19,8 @@ export const skillsApp = {
                 <h4>DEVELOPMENT TOOLS</h4>
                 <div class="skill-list">
                     <span class="skill-tag">Git</span>
-                    <span class="skill-tag">GitHub</span>
                     <span class="skill-tag">Vim</span>
-                    <span class="skill-tag">Shell</span>
-                    <span class="skill-tag">Makefile</span>
+                    <span class="skill-tag">Conan</span>
                 </div>
             </div>
             <div class="skill-category">

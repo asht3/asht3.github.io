@@ -17,7 +17,6 @@ export class BinaryRain {
         
         // Create drops
         this.createDrops();
-        this.animate();
     }
 
     resize() {
