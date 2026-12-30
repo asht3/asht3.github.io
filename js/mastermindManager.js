@@ -4,7 +4,6 @@ export class MastermindManager {
     constructor() {
         // Singleton pattern
         if (MastermindManager.instance) {
-            console.log('Returning existing MastermindManager instance');
             return MastermindManager.instance;
         }
         
@@ -26,17 +25,14 @@ export class MastermindManager {
         MastermindManager.instance = this;
         window.mastermindManager = this; // Also store globally
         
-        console.log('MastermindManager constructed (not initialized yet)');
     }
 
     async initialize() {
         if (this.initialized || this.initializing) {
-            console.log('Already initialized or initializing');
             return;
         }
         
         this.initializing = true;
-        console.log('Starting MastermindManager initialization...');
         
         try {
             // Setup UI
@@ -49,7 +45,6 @@ export class MastermindManager {
             this.newGame();
             
             this.initialized = true;
-            console.log('MastermindManager initialized successfully');
             
         } catch (error) {
             console.error('Failed to initialize MastermindManager:', error);
@@ -60,7 +55,6 @@ export class MastermindManager {
     }
 
     setupUI() {
-        console.log('🎨 Setting up Mastermind UI');
         
         // Always recreate these elements
         this.createColorPalette();
@@ -158,7 +152,6 @@ export class MastermindManager {
             this.currentGuess.push(-1);
         }
         
-        console.log('Created code slots:', this.currentGuess);
     }
 
     addSingleEventListener(element, event, handler, keySuffix = '') {
@@ -177,14 +170,12 @@ export class MastermindManager {
     }
 
     setupEventListeners() {
-        console.log('Setting up event listeners');
         
         // REMOVE ALL existing listeners first by replacing elements
         this.replaceInteractiveElements();
         
         const palette = document.getElementById('color-palette');
         if (palette) {
-            console.log('Setting up palette click handler');
             
             // Use a single function reference
             const handlePaletteClick = (e) => {
@@ -192,7 +183,6 @@ export class MastermindManager {
                 const colorBtn = e.target.closest('.color-btn');
                 if (!colorBtn || !this.gameActive) return;
                 
-                console.log('Color button clicked:', colorBtn.dataset.value);
                 
                 e.stopImmediatePropagation();
                 e.preventDefault();
@@ -286,7 +276,6 @@ export class MastermindManager {
                 e.target.value = code;
                 if (code.length === 4) {
                     this.secretCode = code.split('').map(Number);
-                    console.log('Custom code set:', this.secretCode);
                 }
             };
             
@@ -297,7 +286,6 @@ export class MastermindManager {
             
             // Also handle custom mode activation
             const handleCustomMode = () => {
-                console.log('Custom mode activated');
                 // Enable the input
                 customCodeInput.disabled = false;
                 customCodeInput.focus();
@@ -313,7 +301,6 @@ export class MastermindManager {
     }
 
     replaceInteractiveElements() {
-        console.log('Replacing interactive elements to remove old listeners');
         
         // List of elements to replace
         const elementsToReplace = [
@@ -423,17 +410,14 @@ export class MastermindManager {
         // Prevent rapid double inputs
         const now = Date.now();
         if (now - this.lastInputTime < this.inputCooldown) {
-            console.log('⏸️ Input too fast, skipping');
             return;
         }
         
         // Also prevent same value being added twice in quick succession
         if (value === this.lastKeyPressed && now - this.lastKeyTime < 500) {
-            console.log('⏸️ Same key pressed too quickly');
             return;
         }
         
-        console.log(`➕ Adding value ${value} to guess`);
         
         // Track this input
         this.lastInputTime = now;
@@ -444,10 +428,8 @@ export class MastermindManager {
         const emptySlot = this.currentGuess.indexOf(-1);
         if (emptySlot !== -1) {
             this.currentGuess[emptySlot] = value;
-            console.log('Updated guess array:', this.currentGuess);
             this.updateCodeSlots();
         } else {
-            console.log('No empty slots available');
         }
     }
 
@@ -499,16 +481,13 @@ export class MastermindManager {
         }
         
         this.updateCodeSlots();
-        console.log('Created code slots:', this.currentGuess);
     }
 
     testWasmLogic() {
         if (!this.wasmAPI || !this.gamePtr) {
-            console.log('WASM not available for testing');
             return;
         }
         
-        console.group('🧪 Testing WASM Logic');
         
         // Test 1: Create a fresh game with known code
         const testCode = "0123";
@@ -523,18 +502,13 @@ export class MastermindManager {
         ];
         
         testCases.forEach((test, i) => {
-            console.log(`Test ${i + 1}: Guess ${test.guess} against ${testCode}`);
             const result = this.wasmAPI.checkGuess(this.gamePtr, test.guess);
-            console.log(`  Result: ${result}, Expected: ${test.expected}`);
-            console.log(`  Match: ${result === test.expected ? '✅' : '❌'}`);
         });
         
-        console.groupEnd();
     }
 
    async loadWasmModule() {
         try {
-            console.log('Attempting to load WebAssembly module...');
             
             const wasmUrl = './public/wasm/mastermind_wasm.js';
             
@@ -544,7 +518,6 @@ export class MastermindManager {
                 if (!response.ok) {
                     throw new Error(`WASM file not found (${response.status})`);
                 }
-                console.log('WASM file exists');
             } catch (fetchError) {
                 console.error('WASM file not accessible:', fetchError);
                 throw fetchError;
@@ -557,7 +530,6 @@ export class MastermindManager {
                 throw new Error('WASM module loaded but is null');
             }
             
-            console.log('WebAssembly module loaded successfully');
             
             // Wrap C functions
             this.wasmAPI = {
@@ -581,7 +553,6 @@ export class MastermindManager {
             // Create game instance
             this.gamePtr = this.wasmAPI.create();
             
-            console.log('✅ WASM API created');
             
             this.updateStatus('WASM_MODULE_LOADED');            
         } catch (error) {
@@ -593,11 +564,9 @@ export class MastermindManager {
 
     async loadWasm(url) {
         return new Promise((resolve, reject) => {
-            console.log('Loading WASM script from:', url);
             
             // Check if already loaded
             if (window.MastermindWasm) {
-                console.log('Using cached WASM module');
                 resolve(window.MastermindWasm);
                 return;
             }
@@ -607,7 +576,6 @@ export class MastermindManager {
             script.async = true;
             
             script.onload = () => {
-                console.log('Script loaded, initializing module...');
                 
                 if (!window.MastermindWasm) {
                     reject(new Error('MastermindWasm not defined after script load'));
@@ -616,7 +584,6 @@ export class MastermindManager {
                 
                 // Initialize the module
                 window.MastermindWasm().then(module => {
-                    console.log('Module initialized:', module);
                     resolve(module);
                 }).catch(moduleError => {
                     console.error('Module initialization failed:', moduleError);
@@ -631,13 +598,11 @@ export class MastermindManager {
             
             // Add to document
             document.head.appendChild(script);
-            console.log('Script element added to head');
         });
     }
 
     setupFallbackGame() {
         // JavaScript fallback implementation
-        console.log('Using JavaScript fallback implementation');
         this.updateStatus('FALLBACK_MODE_ACTIVE');
         this.useWasm = false;
     }
@@ -652,14 +617,12 @@ export class MastermindManager {
         this.maxAttempts = parseInt(document.getElementById('attempts-input')?.value) || 10;
         this.currentAttempt = 0;
         
-        console.log(`Starting new game in ${mode} mode`);
         
         if (mode === 'custom') {
             const customInput = document.getElementById('custom-code');
             const customCode = customInput?.value || '';
             
             if (customCode && customCode.length === 4) {
-                console.log(`Using custom code: ${customCode}`);
                 
                 if (this.gamePtr && this.wasmAPI) {
                     this.wasmAPI.newCustomGame(this.gamePtr, customCode);
@@ -809,7 +772,6 @@ export class MastermindManager {
 
     updateCodeSlots() {
         const slots = document.querySelectorAll('.code-slot');
-        console.log(`Updating ${slots.length} code slots`);
         
         slots.forEach((slot, index) => {
             const value = this.currentGuess[index];
@@ -960,20 +922,15 @@ export class MastermindManager {
             return;
         }
         
-        console.log('=== SUBMITTING GUESS ===');
-        console.log('Guess:', this.currentGuess);
-        console.log('Current attempt BEFORE:', this.currentAttempt);
         
         // DON'T increment here yet - let WASM or feedback logic handle it
         
         let feedback;
         if (this.gamePtr && this.wasmAPI) {
-            console.log('Using WebAssembly for feedback');
             
             try {
                 const guessStr = this.currentGuess.join('');
                 const feedbackStr = this.wasmAPI.checkGuess(this.gamePtr, this.currentGuess);
-                console.log('WASM feedback:', feedbackStr);
                 
                 const parts = feedbackStr.split(',');
                 const correct = parseInt(parts[0]);
@@ -983,7 +940,6 @@ export class MastermindManager {
                 
                 // Get current attempts from WASM
                 this.currentAttempt = this.wasmAPI.getAttempts(this.gamePtr);
-                console.log('Attempts from WASM:', this.currentAttempt);
                 
             } catch (wasmError) {
                 console.error('WASM failed:', wasmError);
@@ -991,12 +947,10 @@ export class MastermindManager {
                 this.currentAttempt++; // Only increment here for JS fallback
             }
         } else {
-            console.log('Using JavaScript for feedback');
             feedback = this.calculateFeedback(this.currentGuess, this.secretCode);
             this.currentAttempt++; // Increment for JS fallback
         }
         
-        console.log('Current attempt AFTER:', this.currentAttempt);
         
         this.addToHistory(this.currentGuess, feedback);
         this.addToLog(`> ATTEMPT ${this.currentAttempt}: ${this.currentGuess.join('')}`);
@@ -1057,7 +1011,6 @@ export class MastermindManager {
             }
         }
         
-        console.log(`Feedback calculation: guess=${guess}, secret=${secret}, result={correct:${correct}, misplaced:${misplaced}}`);
         
         return { correct, misplaced };
     }
@@ -1083,20 +1036,17 @@ export class MastermindManager {
         feedbackDisplay.className = 'history-feedback';
         
         // DEBUG: Log what feedback we're getting
-        console.log(`Feedback for guess ${guess}: correct=${feedback.correct}, misplaced=${feedback.misplaced}`);
         
         for (let i = 0; i < feedback.correct; i++) {
             const dot = document.createElement('span');
             dot.className = 'feedback-dot correct';
             feedbackDisplay.appendChild(dot);
-            console.log(`  Added correct dot #${i+1}`);
         }
         
         for (let i = 0; i < feedback.misplaced; i++) {
             const dot = document.createElement('span');
             dot.className = 'feedback-dot misplaced';
             feedbackDisplay.appendChild(dot);
-            console.log(`  Added misplaced dot #${i+1}`);
         }
         
         const totalFeedbackDots = feedback.correct + feedback.misplaced;
@@ -1105,7 +1055,6 @@ export class MastermindManager {
             empty.className = 'feedback-dot empty';
             empty.style.opacity = '0.3';
             feedbackDisplay.appendChild(empty);
-            console.log(`  Added empty placeholder #${i+1}`);
         }
         
         historyItem.appendChild(guessDisplay);
@@ -1159,7 +1108,6 @@ export class MastermindManager {
     }
 
     setGameMode(mode) {
-        console.log(`Setting game mode to: ${mode}`);
         
         // Update active button
         document.querySelectorAll('.option-button').forEach(btn => {
@@ -1206,7 +1154,6 @@ export class MastermindManager {
     }
 
     refreshUI() {
-        console.log('Refreshing Mastermind UI');
         
         // Force recreate all UI elements
         this.setupUI();
@@ -1231,11 +1178,9 @@ export class MastermindManager {
         }
         
         this.newGame();
-        console.log('UI refreshed and new game started');
     }
 
     revealSecretCode() {
-        console.log('Revealing secret code:', this.secretCode);
         
         // Update the secret code display
         const codeDisplay = document.querySelector('.secret-code-display') || 
