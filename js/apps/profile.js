@@ -36,15 +36,15 @@ export const profileApp = {
             <div class="profile-section">
                 <h3 class="section-title">>> BIO_DATA</h3>
                 <div class="bio-content" data-field="bio">
-                    Entry-level software engineer possessing a strong foundation in programming and web technologies.
-                    Demonstrates proficiency in languages such as Java, C, and C++, and is skilled in web development using WordPress and CSS.
-                    Knowledgeable in modern development practices, including version control and collaboration using Git and GitHub.
+                    Software engineer possessing a strong foundation in programming and web technologies.
+                    Demonstrates proficiency in languages such as C and C++, and is skilled in web development using HTML and CSS.
+                    Knowledgeable in modern development practices, including version control and collaboration.
                     Equipped with a solid understanding of data structures and algorithm design, enabling effective problem-solving capabilities.
                 </div>
             </div>
 
             <div class="profile-section">
-                <h3 class="section-title">>> SKILL_MATRIX</h3>
+                <h3 class="section-title">>> HIGHLIGHTED SKILLS</h3>
                 <div class="skills-grid">
                     <div class="skill-category">
                         <h4>LANGUAGES</h4>
@@ -63,8 +63,6 @@ export const profileApp = {
                             <span class="skill-tag">AWS</span>
                             <span class="skill-tag">Qt</span>
                             <span class="skill-tag">Conan</span>
-                            <span class="skill-tag">Git</span>
-                            <span class="skill-tag">Vim</span>
                             <span class="skill-tag">WebAssembly</span>
                             <span class="skill-tag">Emscripten</span>
                         </div>

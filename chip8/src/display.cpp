@@ -64,14 +64,14 @@ bool Display::get_pixel(uint8_t x, uint8_t y) const {
     if (x >= WIDTH || y >= HEIGHT) {
         return false;
     }
-    return pixels[x + y * WIDTH] != 0;
+    return pixels[x + y * WIDTH];
 }
 
 void Display::set_pixel(uint8_t x, uint8_t y, bool value) {
     if (x >= WIDTH || y >= HEIGHT) {
         return;
     }
-    pixels[x + y * WIDTH] = value ? 255 : 0;
+    pixels[x + y * WIDTH] = value;
 }
 
 bool Display::xor_pixel(uint8_t x, uint8_t y) {
@@ -79,21 +79,17 @@ bool Display::xor_pixel(uint8_t x, uint8_t y) {
         return false;
     }
     int index = x + y * WIDTH;
-    bool was_set = pixels[index] != 0;  // Collision if pixel was already on
-    if (was_set) {
-        pixels[index] = 0;
-    } else {
-        pixels[index] = 255;
-    }
-    return was_set;  // Return true if there was a collision (pixel was on and turned off)
+    bool old_value = pixels[index];
+    bool new_value = !old_value;
+    pixels[index] = new_value;
+    return (old_value == true && new_value == false);
 }
 
 void Display::flip_pixel(uint8_t x, uint8_t y) {
     if (x >= WIDTH || y >= HEIGHT) {
         return;
     }
-    uint8_t& pixel = pixels[x + y * WIDTH];
-    pixel = (pixel == 0) ? 255 : 0;
+    pixels[x + y * WIDTH] = !pixels[x + y * WIDTH];
 }
 
 bool Display::needs_redraw() {

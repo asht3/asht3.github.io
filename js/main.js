@@ -8,7 +8,6 @@ import { githubApp } from './apps/github.js';
 import { chip8App } from './apps/chip8.js';
 import { assetsApp } from './apps/assets.js';
 import { mastermindApp } from './apps/mastermind.js';
-import { MastermindManager } from './mastermindManager.js';
 
 class CyberpunkDesktop {
     constructor() {
@@ -83,8 +82,6 @@ class CyberpunkDesktop {
     }
 
     initMobileFeatures() {
-        console.log('Mobile mode activated');
-        
         // Disable binary rain on mobile by default for performance
         if (this.backgroundEnabled) {
             this.backgroundEnabled = false;
@@ -168,31 +165,6 @@ class CyberpunkDesktop {
             }
         }
         
-        // Handle CHIP-8 controls
-        if (target.closest('.chip8-controls')) {
-            const button = target.closest('button');
-            const select = target.closest('select');
-            
-            if (button) {
-                e.preventDefault();
-                e.stopPropagation();
-                
-                const id = button.id;
-                if (id === 'chip8-load') {
-                    this.chip8Manager?.loadRomDialog();
-                } else if (id === 'chip8-pause') {
-                    this.chip8Manager?.togglePause();
-                } else if (id === 'chip8-reset') {
-                    this.chip8Manager?.reset();
-                }
-                return false;
-            }
-            
-            if (select && select.id === 'chip8-rom-select') {
-                // Let the native select work, but ensure it's usable
-                return true;
-            }
-        }
     }
 
     setupWindowObserver() {
@@ -286,10 +258,6 @@ class CyberpunkDesktop {
     }
 
 
-    initAppSwipeToClose() {
-        // This will be handled in windowManager for individual windows
-    }
-
     openApp(appName) {
         const apps = {
             profile: profileApp,
@@ -323,8 +291,6 @@ class CyberpunkDesktop {
     }
 
     initMastermind(windowElement) {
-        console.log('Initializing Mastermind app...');
-        
         // Clear any existing timeout
         if (this.mastermindTimeout) {
             clearTimeout(this.mastermindTimeout);
@@ -337,8 +303,6 @@ class CyberpunkDesktop {
                 
                 // Check if MastermindManager already exists globally
                 if (!window.mastermindManager) {
-                    console.log('Creating new MastermindManager instance...');
-                    
                     // Import the class
                     const { MastermindManager } = await import('./mastermindManager.js');
                     
@@ -348,10 +312,7 @@ class CyberpunkDesktop {
                     // Initialize it
                     await window.mastermindManager.initialize();
                     
-                    console.log('MastermindManager created and initialized');
                 } else {
-                    console.log('Reusing existing MastermindManager');
-                    
                     // Refresh the UI
                     if (window.mastermindManager.refreshUI) {
                         window.mastermindManager.refreshUI();

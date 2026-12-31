@@ -32,15 +32,6 @@ export class Chip8Manager {
             }
         });
 
-        // Control buttons
-        document.getElementById('chip8-load')?.addEventListener('click', () => {
-            this.loadRomDialog();
-        });
-
-        document.getElementById('chip8-pause')?.addEventListener('click', () => {
-            this.togglePause();
-        });
-
         // Keyboard input for CHIP-8
         document.addEventListener('keydown', (e) => this.handleKeyDown(e));
         document.addEventListener('keyup', (e) => this.handleKeyUp(e));
@@ -62,18 +53,6 @@ export class Chip8Manager {
             // The functions are on the instance, not the module
             this.instance = instance;
             
-            // Log ALL properties to see what's available
-            console.log('All instance properties:', Object.keys(instance));
-            const relevantFunctions = Object.keys(instance).filter(key => 
-                key.includes('load') || 
-                key.includes('rom') || 
-                key.includes('emulate') || 
-                key.includes('draw') ||
-                key.includes('display') ||
-                key.includes('key')
-            );
-            console.log('Relevant functions:', relevantFunctions);
-            
             this.updateStatus('WASM MODULE LOADED - READY');
         } catch (error) {
             console.error('Failed to load CHIP-8 WebAssembly module:', error);
@@ -90,8 +69,7 @@ export class Chip8Manager {
         try {
             this.updateStatus(`LOADING ROM: ${romName}`);
             
-            const romPath = `${this.romBasePath}${romName}.ch8`;
-            console.log('Loading ROM from:', romPath);
+            const romPath = `${this.romBasePath}${encodeURIComponent(romName)}.ch8`;
             
             const response = await fetch(romPath);
             
@@ -100,7 +78,6 @@ export class Chip8Manager {
             }
             
             const buffer = await response.arrayBuffer();
-            console.log('ROM loaded, size:', buffer.byteLength, 'bytes');
             
             const romData = new Uint8Array(buffer);
             
@@ -108,7 +85,6 @@ export class Chip8Manager {
             const romDataPtr = this.instance._malloc(romData.length);
             this.instance.HEAPU8.set(romData, romDataPtr);
             
-            console.log('Calling _load_rom with allocated memory');
             this.instance._load_rom(romDataPtr, romData.length);
             
             // Free the memory after use
@@ -204,26 +180,20 @@ export class Chip8Manager {
         if (!this.instance || !this.canvas) return;
 
         try {
-            console.log('Getting display data...');
             
             // Get the display buffer pointer and dimensions
             const displayBufferPtr = this.instance._get_display_buffer();
             const width = this.instance._get_display_width();
             const height = this.instance._get_display_height();
             
-            console.log('Display buffer pointer:', displayBufferPtr);
-            console.log('Dimensions:', width, 'x', height);
 
             if (!displayBufferPtr || !width || !height) {
-                console.log('No display data available');
                 return;
             }
 
             // Access the WebAssembly memory to get the actual pixel data
             const displayBuffer = new Uint8Array(this.instance.HEAPU8.buffer, displayBufferPtr, width * height);
             
-            console.log('Actual pixel data:', displayBuffer);
-            console.log('First few pixels:', Array.from(displayBuffer.slice(0, 10)));
 
             // Scale up for better visibility
             const scaleX = this.canvas.width / width;
@@ -254,7 +224,6 @@ export class Chip8Manager {
                 }
             }
             
-            console.log('Pixels drawn:', pixelsDrawn);
 
         } catch (error) {
             console.error('Error updating display:', error);
@@ -265,7 +234,6 @@ export class Chip8Manager {
         if (!this.instance) return;
         
         const keyMap = this.getKeyMap(event.key);
-        console.log('Key down:', event.key, '-> CHIP-8 key:', keyMap);
         
         if (keyMap !== -1) {
             if (this.instance._key_down) {
@@ -279,7 +247,6 @@ export class Chip8Manager {
         if (!this.instance) return;
         
         const keyMap = this.getKeyMap(event.key);
-        console.log('Key up:', event.key, '-> CHIP-8 key:', keyMap);
         
         if (keyMap !== -1) {
             if (this.instance._key_up) {
@@ -290,6 +257,8 @@ export class Chip8Manager {
     }
 
     getKeyMap(key) {
+        if (typeof key !== 'string') return -1;
+
         const keyMapping = {            
             '1': 0x1, '2': 0x2, '3': 0x3, '4': 0xC,
             'q': 0x4, 'w': 0x5, 'e': 0x6, 'r': 0xD,
@@ -298,7 +267,6 @@ export class Chip8Manager {
         };
         
         const mapped = keyMapping[key.toLowerCase()] ?? -1;
-        console.log(`Key mapping: "${key}" -> 0x${mapped.toString(16)}`);
         return mapped;
     }
 

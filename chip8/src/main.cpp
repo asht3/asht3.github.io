@@ -5,8 +5,8 @@
 
 int main() {
     Chip8 chip8;
-    chip8.load_rom("./roms/Tetris [Fran Dachille, 1991].ch8");
-    // chip8.load_rom("./roms/2-ibm-logo.ch8");
+    // chip8.load_rom("./roms/Tetris [Fran Dachille, 1991].ch8");
+    chip8.load_rom("./roms/4-flags.ch8");
 
     chip8.get_display().init_sdl("CHIP-8", 10);
     

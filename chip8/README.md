@@ -18,6 +18,14 @@ make
 ./chip8
 ```
 
+## Tests
+Run the headless unit tests with:
+```
+make test
+```
+
+The tests cover CPU, memory, display, keypad input, and bounded smoke checks against local Timendus ROMs.
+
 FOR WEBASSEMBLY:
 To compile the code and display the program with Javascript on a webpage, use this command while in the chip8/ directory
 ```

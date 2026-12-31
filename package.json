@@ -1,0 +1,10 @@
+{
+  "name": "dev-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "npm run test:chip8 && npm run test:mastermind",
+    "test:chip8": "node --test tests/chip8.test.js",
+    "test:mastermind": "node --test tests/mastermind.test.js"
+  }
+}
