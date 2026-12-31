@@ -5,6 +5,7 @@
 class Input {
     private:
         bool keys[16];
+        bool key_press_events[16];
         bool waiting_for_key;
         uint8_t wait_register;
 
@@ -15,4 +16,5 @@ class Input {
 
         void set_key(uint8_t key, bool pressed);
         bool is_pressed(int key);
+        uint16_t take_key_press_events();
 };
