@@ -336,25 +336,33 @@ void CPU::OP_Fx07(uint16_t opcode) {
 
 void CPU::OP_Fx0A(uint16_t opcode, Input& keys) {
     uint8_t Vx = (opcode & 0x0F00) >> 8;
-    
-    // Check if ANY key is currently pressed
-    int pressed_key = -1;
-    for (int i = 0; i < 16; i++) {
-        if (keys.is_pressed(i)) {
-            pressed_key = i;
-            break;
+
+    if (!waiting_for_key) {
+        waiting_for_key = true;
+        key_register = 0xFF;
+        keys.take_key_press_events();
+        PC -= 2;
+        return;
+    }
+
+    const uint16_t pressed_keys = keys.take_key_press_events();
+    if (key_register == 0xFF) {
+        for (uint8_t key = 0; key < 16; ++key) {
+            if ((pressed_keys & (1U << key)) != 0) {
+                key_register = key;
+                break;
+            }
         }
     }
-    
-    if (pressed_key != -1) {
-        V[Vx] = pressed_key;
+
+    if (key_register != 0xFF && !keys.is_pressed(key_register)) {
+        V[Vx] = key_register;
         waiting_for_key = false;
-        // Proceed to next instruction
-    } else {
-        // No key pressed, stay on instruction
-        waiting_for_key = true;
-        PC -= 2;
+        key_register = 0xFF;
+        return;
     }
+
+    PC -= 2;
 }
 
 void CPU::OP_Fx15(uint16_t opcode) {

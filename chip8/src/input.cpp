@@ -10,6 +10,7 @@ Input::Input() {
 
 void Input::reset() {
     std::fill(std::begin(keys), std::end(keys), false);
+    std::fill(std::begin(key_press_events), std::end(key_press_events), false);
     waiting_for_key = false;
     wait_register = 0xFF; // Invalid register index
 }
@@ -41,6 +42,9 @@ void Input::handle_input_sdl(const SDL_Event& event) {
 
 void Input::set_key(uint8_t key, bool pressed) {
     if (key < 16) {
+        if (pressed && !keys[key]) {
+            key_press_events[key] = true;
+        }
         keys[key] = pressed;
     }
 }
@@ -50,4 +54,15 @@ bool Input::is_pressed(int key) {
         return false;
     }
     return keys[key];
+}
+
+uint16_t Input::take_key_press_events() {
+    uint16_t pressed_keys = 0;
+    for (uint8_t key = 0; key < 16; ++key) {
+        if (key_press_events[key]) {
+            pressed_keys |= static_cast<uint16_t>(1U << key);
+            key_press_events[key] = false;
+        }
+    }
+    return pressed_keys;
 }
