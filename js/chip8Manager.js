@@ -69,7 +69,7 @@ export class Chip8Manager {
         try {
             this.updateStatus(`LOADING ROM: ${romName}`);
             
-            const romPath = `${this.romBasePath}${romName}.ch8`;
+            const romPath = `${this.romBasePath}${encodeURIComponent(romName)}.ch8`;
             
             const response = await fetch(romPath);
             
